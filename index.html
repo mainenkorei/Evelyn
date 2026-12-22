@@ -4,7 +4,6 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Para ti, Evelyn</title>
-  <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400;1,600&family=Great+Vibes&family=Playfair+Display:ital,wght@0,500;0,700;1,500&display=swap" rel="stylesheet" />
@@ -17,22 +16,31 @@
       --wax-red: #8e1d1d;
     }
 
-    * { box-sizing: border-box; }
+    * {
+      box-sizing: border-box;
+    }
 
-    body {
+    html, body {
       margin: 0;
+      padding: 0;
       min-height: 100vh;
+      width: 100%;
       background:
         radial-gradient(circle at 50% 20%, rgba(120, 72, 38, 0.28), transparent 55%),
         radial-gradient(circle at 80% 85%, rgba(92, 24, 24, 0.22), transparent 50%),
         linear-gradient(160deg, var(--espresso-dark), var(--espresso-mid));
       color: var(--ink-brown);
-      font-family: 'Cormorant Garamond', serif;
+      font-family: 'Cormorant Garamond', Georgia, serif;
       overflow-x: hidden;
     }
 
-    .font-script { font-family: 'Great Vibes', cursive; }
-    .font-display { font-family: 'Playfair Display', serif; }
+    .font-script {
+      font-family: 'Great Vibes', cursive;
+    }
+
+    .font-display {
+      font-family: 'Playfair Display', Georgia, serif;
+    }
 
     .ambient-glow {
       position: fixed;
@@ -55,6 +63,36 @@
       15% { opacity: 0.75; }
       85% { opacity: 0.55; }
       100% { transform: translateY(-110vh) translateX(28px) scale(1.15); opacity: 0; }
+    }
+
+    .envelope-screen {
+      position: relative;
+      z-index: 2;
+      min-height: 100vh;
+      width: 100%;
+      padding: 32px 16px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 24px;
+    }
+
+    .envelope-title {
+      margin: 0;
+      font-size: clamp(2.4rem, 9vw, 3.6rem);
+      color: #f4dfb6;
+      text-shadow: 0 4px 16px rgba(0, 0, 0, 0.55);
+      text-align: center;
+    }
+
+    .envelope-hint {
+      margin: 0;
+      font-size: clamp(0.95rem, 3.5vw, 1.1rem);
+      font-style: italic;
+      color: rgba(222, 197, 152, 0.88);
+      letter-spacing: 0.04em;
+      text-align: center;
     }
 
     .envelope-wrap {
@@ -90,4 +128,508 @@
     .flap-left, .flap-right, .flap-bottom {
       position: absolute;
       inset: 0;
-      
+      pointer-events: none;
+    }
+
+    .flap-left {
+      background: linear-gradient(135deg, rgba(255, 243, 214, 0.28), rgba(116, 72, 34, 0.22));
+      clip-path: polygon(0 0, 52% 52%, 0 100%);
+    }
+
+    .flap-right {
+      background: linear-gradient(225deg, rgba(255, 243, 214, 0.22), rgba(92, 54, 24, 0.32));
+      clip-path: polygon(100% 0, 48% 52%, 100% 100%);
+    }
+
+    .flap-bottom {
+      background: linear-gradient(0deg, rgba(102, 58, 26, 0.38), rgba(235, 209, 162, 0.2));
+      clip-path: polygon(0 100%, 50% 45%, 100% 100%);
+    }
+
+    .flap-top {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 58%;
+      background: linear-gradient(180deg, #ebd5aa, #c9a369);
+      clip-path: polygon(0 0, 100% 0, 50% 100%);
+      transform-origin: top center;
+      transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+      z-index: 3;
+      box-shadow: 0 8px 18px rgba(0, 0, 0, 0.25);
+    }
+
+    .envelope-wrap.opening .flap-top {
+      transform: rotateX(165deg);
+    }
+
+    .wax-seal {
+      position: absolute;
+      left: 50%;
+      top: 54%;
+      transform: translate(-50%, -50%);
+      z-index: 10;
+      width: 106px;
+      height: 106px;
+      border-radius: 999px;
+      border: 3px solid rgba(246, 205, 130, 0.75);
+      background: radial-gradient(circle at 32% 28%, #c93838, var(--wax-red) 62%, #550d0d 100%);
+      color: #fff2d6;
+      box-shadow:
+        0 10px 24px rgba(0, 0, 0, 0.55),
+        inset 0 2px 6px rgba(255, 224, 178, 0.45);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      transition: transform 0.22s ease, box-shadow 0.22s ease;
+    }
+
+    .wax-seal:hover {
+      transform: translate(-50%, -50%) scale(1.06);
+      box-shadow: 0 14px 30px rgba(142, 29, 29, 0.55);
+    }
+
+    .wax-seal:active {
+      transform: translate(-50%, -50%) scale(0.95);
+    }
+
+    .letter-shell {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      min-height: 100vh;
+      padding: 32px 14px;
+      display: none;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .letter-shell.is-open {
+      display: flex;
+    }
+
+    .parchment {
+      position: relative;
+      width: min(94vw, 700px);
+      border-radius: 10px;
+      padding: clamp(22px, 4vw, 48px);
+      background-color: var(--parchment-base);
+      background-image:
+        radial-gradient(circle at 12% 14%, rgba(110, 62, 24, 0.24), transparent 24%),
+        radial-gradient(circle at 86% 18%, rgba(98, 54, 20, 0.28), transparent 28%),
+        radial-gradient(circle at 76% 84%, rgba(114, 66, 28, 0.25), transparent 32%),
+        radial-gradient(circle at 24% 88%, rgba(88, 48, 18, 0.2), transparent 26%),
+        repeating-linear-gradient(
+          0deg,
+          rgba(96, 62, 32, 0.03) 0px,
+          rgba(96, 62, 32, 0.03) 1px,
+          transparent 1px,
+          transparent 28px
+        );
+      box-shadow:
+        0 28px 70px rgba(0, 0, 0, 0.65),
+        inset 0 0 65px rgba(118, 76, 36, 0.42),
+        inset 0 0 16px rgba(66, 38, 16, 0.35);
+      border: 1px solid rgba(115, 76, 38, 0.45);
+      overflow: hidden;
+      animation: pageReveal 0.8s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    @keyframes pageReveal {
+      from { opacity: 0; transform: translateY(24px) scale(0.98); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .coffee-ring {
+      position: absolute;
+      border-radius: 999px;
+      border: 6px solid rgba(104, 58, 22, 0.11);
+      box-shadow: inset 0 0 10px rgba(104, 58, 22, 0.08);
+      pointer-events: none;
+    }
+
+    .letter-header {
+      position: relative;
+      text-align: center;
+      border-bottom: 1px solid rgba(122, 82, 44, 0.3);
+      padding-bottom: 20px;
+      margin-bottom: 24px;
+    }
+
+    .letter-kicker {
+      margin: 0 0 4px;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.28em;
+      color: #7c532d;
+    }
+
+    .letter-name {
+      margin: 0;
+      font-size: clamp(3.1rem, 11vw, 4.2rem);
+      line-height: 1;
+      color: #4a2612;
+    }
+
+    .letter-sub {
+      margin: 8px 0 0;
+      font-style: italic;
+      color: #654122;
+    }
+
+    .tabs-nav {
+      position: relative;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      margin-bottom: 28px;
+    }
+
+    .tab-btn {
+      padding: 8px 16px;
+      border-radius: 999px;
+      border: 1px solid rgba(110, 70, 36, 0.4);
+      background: transparent;
+      color: #362214;
+      font-family: inherit;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
+
+    .tab-btn.active {
+      background: #4e2b16;
+      color: #f8ecd2;
+      box-shadow: 0 6px 16px rgba(54, 34, 20, 0.3);
+    }
+
+    .section-panel {
+      display: none;
+      position: relative;
+      animation: fadeSlide 0.45s ease both;
+    }
+
+    .section-panel.active {
+      display: block;
+    }
+
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .poem-heading {
+      margin: 0 0 12px;
+      font-size: 26px;
+      color: #4c2814;
+    }
+
+    .poem-text {
+      white-space: pre-line;
+      font-size: clamp(1.12rem, 2.5vw, 1.35rem);
+      line-height: 1.72;
+      color: #2f1c10;
+    }
+
+    .nav-row {
+      margin-top: 28px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      justify-content: space-between;
+    }
+
+    .nav-row.end {
+      justify-content: flex-end;
+    }
+
+    .btn-primary, .btn-secondary, .btn-seal {
+      border: none;
+      border-radius: 8px;
+      padding: 11px 20px;
+      font-family: inherit;
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.15s ease, background 0.2s ease;
+    }
+
+    .btn-primary {
+      background: #5b331b;
+      color: #f8ecd2;
+    }
+
+    .btn-secondary {
+      background: transparent;
+      color: #4a2612;
+      border: 1px solid rgba(91, 51, 27, 0.5);
+    }
+
+    .btn-seal {
+      background: #8e1d1d;
+      color: #fff3dc;
+    }
+
+    .question-box {
+      text-align: center;
+    }
+
+    .question-title {
+      margin: 0 0 24px;
+      font-size: clamp(1.9rem, 6vw, 2.6rem);
+      color: #3c1e0e;
+    }
+
+    .choice-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+
+    .btn-yes, .btn-no {
+      border: none;
+      border-radius: 999px;
+      padding: 13px 30px;
+      color: #ffffff;
+      font-family: inherit;
+      font-size: 19px;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 8px 18px rgba(0, 0, 0, 0.2);
+    }
+
+    .btn-yes {
+      background: #2f6b3c;
+    }
+
+    .btn-no {
+      background: #7a2828;
+    }
+
+    .respuesta-box {
+      display: none;
+      margin-top: 20px;
+      padding: 20px;
+      border-radius: 12px;
+      border: 1px solid rgba(122, 82, 44, 0.4);
+      background: rgba(255, 247, 230, 0.72);
+    }
+
+    .respuesta-box.visible {
+      display: block;
+    }
+
+    .sticker-shake {
+      animation: wobble 0.65s ease;
+    }
+
+    @keyframes wobble {
+      0%, 100% { transform: rotate(0deg) scale(1); }
+      20% { transform: rotate(-7deg) scale(1.06); }
+      40% { transform: rotate(7deg) scale(1.08); }
+      60% { transform: rotate(-5deg) scale(1.04); }
+      80% { transform: rotate(4deg) scale(1.02); }
+    }
+  </style>
+</head>
+<body>
+  <div class="ambient-glow" id="ambientGlow"></div>
+
+  <main id="envelopeScreen" class="envelope-screen">
+    <p class="font-script envelope-title">Para ti, Evelyn...</p>
+
+    <div class="envelope-wrap" id="envelopeWrap">
+      <div class="envelope">
+        <div class="flap-left"></div>
+        <div class="flap-right"></div>
+        <div class="flap-bottom"></div>
+        <div class="flap-top"></div>
+
+        <button
+          type="button"
+          id="openSealBtn"
+          class="wax-seal"
+          aria-label="Abrir carta"
+          onclick="abrirCarta()"
+        >
+          <span style="font-size:20px;line-height:1;">&#9829;</span>
+          <span class="font-display" style="font-size:11px;letter-spacing:0.16em;font-weight:700;">ABRIR</span>
+          <span style="font-size:10px;letter-spacing:0.12em;opacity:0.92;">CARTA</span>
+        </button>
+      </div>
+    </div>
+
+    <p class="envelope-hint">Toca el sello de lacre para romper la espera</p>
+  </main>
+
+  <div id="letterScreen" class="letter-shell">
+    <article class="parchment">
+      <div class="coffee-ring" style="width:128px;height:128px;top:-24px;right:-24px;"></div>
+      <div class="coffee-ring" style="width:96px;height:96px;bottom:40px;left:-24px;"></div>
+
+      <header class="letter-header">
+        <p class="letter-kicker">Pergamino de caf&eacute; y tinta</p>
+        <h1 class="font-script letter-name">Evelyn</h1>
+        <p class="letter-sub">Una carta dividida en latidos</p>
+      </header>
+
+      <nav class="tabs-nav" aria-label="Secciones de la carta">
+        <button type="button" class="tab-btn active" onclick="mostrarSeccion('poema1', this)">I. Conmoci&oacute;n</button>
+        <button type="button" class="tab-btn" onclick="mostrarSeccion('poema2', this)">II. Voracidad</button>
+        <button type="button" class="tab-btn" onclick="mostrarSeccion('pregunta', this)">III. La pregunta</button>
+      </nav>
+
+      <section id="poema1" class="section-panel active">
+        <h2 class="font-display poem-heading">Primer pliego</h2>
+        <div class="poem-text">Querida Evelyn,
+me siento en una conmoción al pensar en ti;
+una total impronta llena de avidez,
+tan resplandeciente que me deja con náuseas.
+En el Linde de nuestro roce, a el día del encuentro,
+será eterno en tus brazos,
+ya qué incluso el clima será un total bohemia
+con destellos de amor.
+En este encuentro, la efervescencia está llena
+de mi apetito de tus manos y abrazos,
+quisas algún beso y caricia a tu cara
+para sentirte nada más.
+Una total tensión habrá en el lugar,
+pero esa tensión la quiero notar,
+ya que se notará el el idioma del amor
+de un lenguaje no verbal.
+Solo una mirada hará falta
+para ver tus bellos labios,
+que me miran con deseo
+de una caricia mas.
+Este es mi enigma:
+si tú voz para mí es seducción en todas las formas,
+¿tu estarás soterrada bajo el velo de la indiferencia
+de este lenguaje tan apasionado,
+o serás parte de el deseo que nos robamos al mirarnos?</div>
+
+        <div class="nav-row end">
+          <button type="button" class="btn-primary" onclick="irASeccion('poema2')">Pasar al segundo pliego &rarr;</button>
+        </div>
+      </section>
+
+      <section id="poema2" class="section-panel">
+        <h2 class="font-display poem-heading">Segundo pliego</h2>
+        <div class="poem-text">Evelyn, querida Evelyn,
+siento que al calcinar mi voracidad me siento incompleto.
+Me gusta el frenesí de sentimiento que me llega
+junto al sofocante deseo de tu piel,
+el espasmo de amor latiendo en mi interior;
+un arrebato de sentimiento tan fuertes
+que me gustaría no temblar al sentir tu piel.
+No ha pasado, pero el solo pensarlo
+me da la sed de el deseo de tu piel,
+un delirio total que me hace jadear
+hasta el éxtasis del anhelo;
+ya que con un susurro,
+o si pasa un roce de nuestras manos,
+es la tentación eterna al pensar en ti.
+Ya que el pliegue de tu deseo seré yo,
+ya que en cada poro es la penumbra de mi hechizo
+hacia el enredo de mi deseo;
+un vértigo de provocaciones tan fuertes como el imán.
+Ya dicho esto, tú provocas estremecer mi piel
+al desarmar tus labios;
+el abrasar de el deseo lento que existe cuando ambos estamos juntos
+invade y desliza cosas prohibidas a mi mente,
+que me hace sucumbir y fundirme a el deseo
+al mirar tus ojos, que deseo estén aferrados a los míos.</div>
+
+        <div class="nav-row">
+          <button type="button" class="btn-secondary" onclick="irASeccion('poema1')">&larr; Anterior</button>
+          <button type="button" class="btn-seal" onclick="irASeccion('pregunta')">Llegar a la pregunta &#9829;</button>
+        </div>
+      </section>
+
+      <section id="pregunta" class="section-panel question-box">
+        <p class="letter-kicker" style="margin-bottom:8px;">&Uacute;ltimo sello</p>
+        <h2 class="font-display question-title">Evelyn, &iquest;quieres ser mi novia?</h2>
+
+        <div class="choice-row">
+          <button type="button" class="btn-yes" onclick="responderSi()">S&iacute;, acepto &#9829;</button>
+          <button type="button" class="btn-no" onclick="responderNo()">No</button>
+        </div>
+
+        <div id="respuestaBox" class="respuesta-box"></div>
+      </section>
+    </article>
+  </div>
+
+  <script>
+    (function crearBrasas() {
+      var wrap = document.getElementById('ambientGlow');
+      if (!wrap) return;
+      for (var i = 0; i < 18; i++) {
+        var el = document.createElement('span');
+        el.className = 'ember';
+        var size = 4 + Math.random() * 7;
+        el.style.width = size + 'px';
+        el.style.height = size + 'px';
+        el.style.left = (Math.random() * 100) + '%';
+        el.style.animationDuration = (7 + Math.random() * 8) + 's';
+        el.style.animationDelay = (-Math.random() * 10) + 's';
+        wrap.appendChild(el);
+      }
+    })();
+
+    function abrirCarta() {
+      var envWrap = document.getElementById('envelopeWrap');
+      var envScreen = document.getElementById('envelopeScreen');
+      var letterScreen = document.getElementById('letterScreen');
+      if (envWrap) envWrap.classList.add('opening');
+      setTimeout(function () {
+        if (envScreen) envScreen.style.display = 'none';
+        if (letterScreen) letterScreen.classList.add('is-open');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }, 520);
+    }
+
+    function mostrarSeccion(id, btn) {
+      var panels = document.querySelectorAll('.section-panel');
+      var tabs = document.querySelectorAll('.tab-btn');
+      for (var i = 0; i < panels.length; i++) panels[i].classList.remove('active');
+      for (var j = 0; j < tabs.length; j++) tabs[j].classList.remove('active');
+      var target = document.getElementById(id);
+      if (target) target.classList.add('active');
+      if (btn) btn.classList.add('active');
+    }
+
+    function irASeccion(id) {
+      var map = { poema1: 0, poema2: 1, pregunta: 2 };
+      var tabs = document.querySelectorAll('.tab-btn');
+      mostrarSeccion(id, tabs[map[id]] || null);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function responderSi() {
+      var box = document.getElementById('respuestaBox');
+      if (!box) return;
+      box.classList.remove('sticker-shake');
+      box.classList.add('visible');
+      box.innerHTML = '<div style="font-size:36px;margin-bottom:8px;">&#9749;&#10024;&#128140;</div><p class="font-display" style="margin:0 0 8px;font-size:24px;color:#24552f;">&iexcl;Cita confirmada!</p><p style="margin:0;font-size:18px;color:#362214;">Nos volvemos a ver en la <strong>prepa</strong>. Te guardo el primer abrazo, una mirada sin prisa y este caf&eacute; pendiente.</p>';
+    }
+
+    function responderNo() {
+      var box = document.getElementById('respuestaBox');
+      if (!box) return;
+      box.classList.remove('sticker-shake');
+      box.classList.add('visible');
+      void box.offsetWidth;
+      box.classList.add('sticker-shake');
+      box.innerHTML = '<div style="display:inline-block;padding:8px 16px;border-radius:16px;border:2px dashed #8e1d1d;background:#ffe9e9;color:#7a1c1c;font-weight:700;font-size:20px;margin-bottom:10px;">&#128683; STICKER: &iexcl;QUE NO! &#128581;&#8205;&#9792;&#65039;&#128162;</div><p style="margin:0;font-size:18px;color:#4a2612;">El sello detect&oacute; un <strong>NO</strong> con sticker oficial... pero igual puedes volver a leer los pliegos o cambiar de opini&oacute;n cuando quieras.</p>';
+    }
+  </script>
+</body>
+</html>
